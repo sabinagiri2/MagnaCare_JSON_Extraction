@@ -1,5 +1,8 @@
 # MagnaCare JSON Extraction 
 
+## Github Releases
+https://github.com/sabinagiri2/MagnaCare_JSON_Extraction/releases/tag/v1.0
+
 ## 1. Project Overview
 
 Extracted and validated in-network provider rate data from the MagnaCare PPO JSON file.
