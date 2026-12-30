@@ -1,7 +1,9 @@
-# MagnaCare JSON Extraction 
+# MagnaCare JSON Extraction
 
-## Github Releases
-https://github.com/sabinagiri2/MagnaCare_JSON_Extraction/releases/tag/v1.0
+## GitHub Releases
+
+- [Version 1.0]https://github.com/sabinagiri2/MagnaCare_JSON_Extraction/releases/tag/v1.0
+- [Version 2.0]https://github.com/sabinagiri2/MagnaCare_JSON_Extraction/releases/tag/v2.0
 
 ## 1. Project Overview
 
@@ -124,6 +126,8 @@ All six rate worksheets contain the same 14 column headers.
 
 **Total Extracted Rate Rows:** 5,909,607
 
+## 6. Data Validation
+
 ### 6.1 Missing Values in Excel
 
 | Worksheet | Column | Missing Values |
@@ -160,7 +164,7 @@ All other audited columns contained zero missing values.
 
 *Note: Source missing-key counts and Excel missing-row counts differ because one source record can expand into multiple Excel rows through provider-reference and negotiated-price expansion.*
 
-### 6.4 Scripts
+### 6.4 Validation Scripts
 
 | Script | Purpose |
 |---|---|
@@ -168,12 +172,39 @@ All other audited columns contained zero missing values.
 | check_business_name.py | Validates Business_Name missing values against source JSON |
 | check_service_code_source.py | Validates Service_Code missing values against source JSON |
 
-## 7. Installation and Setup
+## 7. Version 2.0 – Excel Numeric Mapping Updates
+
+Version 2.0 includes numeric mapping updates to existing Excel columns. The existing workbook structure and worksheet names are preserved.
+
+### 7.1 Confirmed Numeric Mappings
+
+The following values were confirmed in the updated Excel data:
+
+| Excel Column | Original Value | Updated Numeric Value |
+|---|---|---:|
+| Negotiation_Arrangement | ffs | 1 |
+| Negotiated_Type | negotiated | 1 |
+| Billing_Class | professional | 2 |
+| TIN_Type | EIN | 1 |
+| TIN_Type | NPI | 2 |
+
+Only the values confirmed in the extracted data are listed above.
+
+### 7.2 Workbook Structure
+
+- Preserved the existing 9 worksheets.
+- Kept the existing column headers.
+- Updated the applicable values in the existing Excel columns.
+- Preserved the extracted provider and negotiated-rate records.
+- No additional worksheet was introduced for the numeric mappings.
+
+## 8. Installation and Setup
 
 ### Clone Repository
 
 ```powershell
-git clone https://github.com/sabinagiri2/MagnaCare_JSON_Extraction.git
+clone repo link
+MagnaCare_JSON_Extraction.git
 cd MagnaCare_JSON_Extraction
 ```
 
@@ -211,7 +242,7 @@ Place the authorized source JSON file inside the `input` folder:
 
 `input/MagnaCarePPO_In-Network.json`
 
-## 8. Execution
+## 9. Execution
 
 ### Run Extraction
 
@@ -237,7 +268,7 @@ python tests/check_business_name.py
 python tests/check_service_code_source.py
 ```
 
-## 9. Requirements
+## 10. Requirements
 
 Dependencies are maintained in `requirements.txt`.
 
